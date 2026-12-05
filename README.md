@@ -1,14 +1,50 @@
+<p align="center">
+  <img src="public/LogoBritney2.png" alt="Logo Lapak Britney" width="360"/>
+  <br/>
+  <strong>Kasir, stok, dan laporan toko elektronik dalam satu aplikasi web</strong>
+</p>
+
+<p align="center">
+  <a href="#1-ringkasan-proyek">Ringkasan</a> •
+  <a href="#3-fitur-utama">Fitur</a> •
+  <a href="#tampilan-aplikasi">Tampilan</a> •
+  <a href="#4-teknologi-yang-digunakan">Teknologi</a> •
+  <a href="#6-menjalankan-karya">Menjalankan</a> •
+  <a href="#7-pengujian-fungsional">Pengujian</a> •
+  <a href="#10-tim-pengembang">Tim</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/AXIS-2026-0ea5e9?style=for-the-badge" alt="AXIS 2026"/>
+  <img src="https://img.shields.io/badge/Kategori-A._Business_%26_Enterprise_Digitalization-0277b6?style=for-the-badge" alt="Kategori A"/>
+  <br/>
+  <img src="https://img.shields.io/badge/React-19-61dafb?style=for-the-badge&logo=react&logoColor=black" alt="React 19"/>
+  <img src="https://img.shields.io/badge/Vite-8-646cff?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 8"/>
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-06b6d4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4"/>
+  <img src="https://img.shields.io/badge/Deploy-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel"/>
+</p>
+
+<p align="center">
+  <a href="https://lapak-britney-axis.vercel.app">
+    <img src="https://img.shields.io/badge/Coba_Demo-lapak--britney--axis.vercel.app-0277b6?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Coba demo Lapak Britney"/>
+  </a>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/dasbor.png" alt="Dasbor Lapak Britney: pendapatan hari ini, grafik 7 hari, dan daftar perlu tindakan" width="900"/>
+</p>
+
 # Lapak Britney: Kasir & Stok Toko Elektronik
 
 > AXIS 2026 | Frontend Development Competition | GALAKSI 2026
 
-**Kategori:** A. Business & Enterprise Digitalization
-
-**Tim:** _(nama tim)_
-
-**Perguruan Tinggi:** Universitas Katolik De La Salle Manado
-
-**Status proyek:** Dalam pengembangan
+| Komponen | Keterangan |
+| --- | --- |
+| **Kategori** | A. Business & Enterprise Digitalization |
+| **Tim** | _(nama tim)_ |
+| **Perguruan Tinggi** | Universitas Katolik De La Salle Manado |
+| **Status proyek** | Dalam pengembangan |
+| **Website** | https://lapak-britney-axis.vercel.app |
 
 ## 1. Ringkasan Proyek
 
@@ -35,6 +71,44 @@ Aplikasi ini menjawab tiga hal yang disebut di kategori A: katalog produk (inven
 | 7 | Verifikasi pembayaran transfer | Admin toko | Unggah foto bukti transfer, lalu tandai lunas. Ada peringatan bila ditandai lunas tanpa bukti. |
 | 8 | Dasbor dan laporan | Admin toko / pemilik | Ringkasan hari ini, grafik pendapatan 7 hari, daftar "Perlu tindakan". Laporan transaksi, produk & stok, keuangan, dan rekap bulanan, bisa diekspor ke PDF atau Excel. |
 | 9 | Akun admin | Admin toko | Masuk, lupa kata sandi dan reset kata sandi, ubah profil, ganti kata sandi, mode gelap. |
+
+### Tampilan Aplikasi
+
+Semua gambar diambil dari aplikasi yang sedang berjalan dengan data contoh. Klik gambar untuk melihat ukuran penuh.
+
+#### Penjualan
+
+| Kasir | Struk | Verifikasi transfer |
+| --- | --- | --- |
+| <a href="docs/screenshots/kasir.png"><img src="docs/screenshots/kasir.png" width="280" alt="Halaman kasir dengan keranjang berisi dua produk"/></a> | <a href="docs/screenshots/struk.png"><img src="docs/screenshots/struk.png" width="280" alt="Struk transaksi setelah disimpan"/></a> | <a href="docs/screenshots/verifikasi-transfer.png"><img src="docs/screenshots/verifikasi-transfer.png" width="280" alt="Detail transaksi transfer dengan bukti transfer"/></a> |
+| <p align="center"><sub>Pilih produk, isi pembayaran, kembalian dihitung otomatis</sub></p> | <p align="center"><sub>Struk bisa dicetak atau dikirim ke WhatsApp</sub></p> | <p align="center"><sub>Cocokkan bukti transfer, lalu tandai lunas</sub></p> |
+
+#### Persediaan
+
+| Inventaris | Kartu stok | Pembelian dari saran restok |
+| --- | --- | --- |
+| <a href="docs/screenshots/inventaris.png"><img src="docs/screenshots/inventaris.png" width="280" alt="Daftar inventaris dengan filter status stok"/></a> | <a href="docs/screenshots/kartu-stok.png"><img src="docs/screenshots/kartu-stok.png" width="280" alt="Detail produk dengan kartu stok"/></a> | <a href="docs/screenshots/pembelian.png"><img src="docs/screenshots/pembelian.png" width="280" alt="Form pembelian yang terisi dari saran restok"/></a> |
+| <p align="center"><sub>Saring stok aman, menipis, dan habis</sub></p> | <p align="center"><sub>Setiap barang masuk dan keluar tercatat</sub></p> | <p align="center"><sub>Form pembelian terisi otomatis dari saran</sub></p> |
+
+#### Laporan dan Akun
+
+| Log transaksi | Laporan keuangan | Halaman masuk |
+| --- | --- | --- |
+| <a href="docs/screenshots/log-transaksi.png"><img src="docs/screenshots/log-transaksi.png" width="280" alt="Log transaksi dengan filter"/></a> | <a href="docs/screenshots/laporan-keuangan.png"><img src="docs/screenshots/laporan-keuangan.png" width="280" alt="Laporan keuangan dengan tombol ekspor PDF dan Excel"/></a> | <a href="docs/screenshots/login.png"><img src="docs/screenshots/login.png" width="280" alt="Halaman masuk admin"/></a> |
+| <p align="center"><sub>Cari dan saring semua transaksi</sub></p> | <p align="center"><sub>Pendapatan, modal, keuntungan; ekspor PDF dan Excel</sub></p> | <p align="center"><sub>Masuk, lupa kata sandi, dan reset kata sandi</sub></p> |
+
+#### Tampilan HP
+
+| Dasbor | Kasir | Inventaris |
+| --- | --- | --- |
+| <a href="docs/screenshots/hp-dasbor.png"><img src="docs/screenshots/hp-dasbor.png" width="220" alt="Dasbor di layar HP"/></a> | <a href="docs/screenshots/hp-kasir.png"><img src="docs/screenshots/hp-kasir.png" width="220" alt="Kasir di layar HP"/></a> | <a href="docs/screenshots/hp-inventaris.png"><img src="docs/screenshots/hp-inventaris.png" width="220" alt="Inventaris di layar HP"/></a> |
+| <p align="center"><sub>Menu bawah untuk fitur utama</sub></p> | <p align="center"><sub>Tombol "Lanjut bayar" berisi total belanja</sub></p> | <p align="center"><sub>Tabel berubah menjadi kartu</sub></p> |
+
+#### Mode Gelap
+
+<p align="center">
+  <a href="docs/screenshots/dasbor-gelap.png"><img src="docs/screenshots/dasbor-gelap.png" width="700" alt="Dasbor dalam mode gelap"/></a>
+</p>
 
 ## 4. Teknologi yang Digunakan
 
@@ -93,6 +167,7 @@ Diuji dengan browser Chrome otomatis (Playwright) pada lebar layar 1366/1440 px 
 | Lupa kata sandi lalu reset | Link reset tampil, kata sandi baru bisa dipakai | Berhasil, kembali ke halaman login | Lulus |
 | Navigasi papan ketik | Fokus terlihat; dialog bisa ditutup dengan Esc dan fokus kembali ke tombol pembuka | Fokus terlihat; Esc menutup dialog paling atas saja; fokus kembali | Lulus |
 | Tampilan mobile (390 px) | Tidak ada gulir ke samping, menu bawah tampil | Lebar halaman 390 px di semua halaman | Lulus |
+| Grafik dasbor di berbagai layar (390, 768, 1024, 1280, 1440 px) | Grafik pendapatan 7 hari tampil, tanpa peringatan di konsol | Grafik tampil dengan 7 batang di semua lebar; konsol bersih | Lulus |
 
 ## 8. Tautan Karya
 
@@ -107,19 +182,28 @@ Aplikasi memerlukan login admin. Username dan kata sandi akun demo dikirim melal
 
 ## 10. Tim Pengembang
 
+| Nama | Peran | GitHub |
+| --- | --- | --- |
+| _(nama anggota)_ | _(peran)_ | _(username GitHub)_ |
+| _(nama anggota)_ | _(peran)_ | _(username GitHub)_ |
+
 _(Diisi setelah seluruh anggota setuju namanya dipublikasikan.)_
 
 ## 11. Lisensi dan Atribusi
 
 - Kode aplikasi, logo Lapak Britney, dan gambar pratinjau dasbor (`public/Beranda.png`) adalah karya tim.
+- Gambar di `docs/screenshots/` diambil dari aplikasi ini dengan data contoh fiktif.
 - Pustaka sumber terbuka yang dipakai:
   - React, React DOM, React Router, Vite, Tailwind CSS, Recharts, axios, jsPDF, jspdf-autotable, React Icons: lisensi MIT.
   - SheetJS (`xlsx`): Apache License 2.0.
   - Font Urbanist (`@fontsource-variable/urbanist`): SIL Open Font License 1.1.
 - Ikon (melalui React Icons): Feather (MIT), Font Awesome 5 Free (CC BY 4.0), dan Material Design Icons (Apache License 2.0).
+- Lencana (badge) di bagian atas dibuat dengan layanan [shields.io](https://shields.io).
 - Data contoh (nama pelanggan, pemasok, nomor WhatsApp, bukti transfer) dibuat untuk demonstrasi dan bersifat fiktif.
 
 ---
 
-**AXIS 2026**  
-*Where Innovation Meets Web Technology.*
+<p align="center">
+  <strong>AXIS 2026</strong><br/>
+  <em>Where Innovation Meets Web Technology.</em>
+</p>

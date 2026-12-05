@@ -254,11 +254,12 @@ const Dasbor = () => {
             title="Pendapatan 7 hari terakhir"
             description={`Total ${formatRupiah(totalMinggu)} dari transaksi lunas.`}
           />
-          <div className="flex-1 h-[240px] sm:h-auto sm:min-h-[280px] px-2 sm:px-4 pb-4" aria-hidden="true">
+          {/* Tinggi tetap di bawah xl: flex-1 tanpa tinggi pasti membuat grafik setinggi 0 di HP dan tablet. */}
+          <div className="h-[240px] sm:h-[280px] xl:h-auto xl:flex-1 xl:min-h-[280px] px-2 sm:px-4 pb-4" aria-hidden="true">
             {loading ? (
               <Skeleton className="h-full w-full" />
             ) : (
-              <ResponsiveContainer width="100%" height="100%">
+              <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 320, height: 240 }}>
                 <BarChart data={mingguan} margin={{ top: 22, right: 8, left: 0, bottom: 0 }}>
                   <CartesianGrid vertical={false} stroke="var(--chart-grid)" />
                   <XAxis
