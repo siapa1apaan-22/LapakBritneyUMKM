@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/LogoBritney.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <meta
+      name="description"
+      content="Lapak Britney: aplikasi kasir, stok, pembelian, dan laporan untuk toko elektronik kecil. Berjalan langsung di browser."
+    />
+    <title>Lapak Britney · Kasir & Stok Toko Elektronik</title>
+    <script>
+      // Terapkan tema sebelum halaman tampil, supaya tidak berkedip.
+      try {
+        if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

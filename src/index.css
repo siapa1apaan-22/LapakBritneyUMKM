@@ -1,0 +1,331 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================
+   TOKEN DESAIN
+   Warna asli Lapak Britney: menu putih + biru langit.
+   brand-500/600 dipakai untuk tombol dan teks di atas putih
+   (kontras >= 4.5:1 sesuai WCAG AA).
+   ========================= */
+@theme {
+  --font-sans: "Urbanist Variable", "Urbanist", system-ui, sans-serif;
+
+  /* Biru langit asli Lapak Britney (sky). brand-400 = warna asli #0ea5e9 untuk aksen.
+     brand-500 sedikit lebih tua supaya teks putih di tombol tetap terbaca (4,86:1). */
+  --color-brand-50: #f0f9ff;
+  --color-brand-100: #e0f2fe;
+  --color-brand-200: #bae6fd;
+  --color-brand-300: #7dd3fc;
+  --color-brand-400: #0ea5e9;
+  --color-brand-500: #0277b6;
+  --color-brand-600: #0369a1;
+  --color-brand-700: #075985;
+  --color-brand-800: #0c4a6e;
+  --color-brand-900: #082f49;
+
+  /* Abu gelap netral (slate) untuk tombol gelap, chip aktif, dan latar dialog. */
+  --color-ink-700: #334155;
+  --color-ink-800: #1e293b;
+  --color-ink-900: #0f172a;
+  --color-ink-950: #020617;
+}
+
+:root {
+  --primary: var(--color-brand-500);
+  --primary-dark: var(--color-brand-600);
+  /* Warna grafik satu seri: lolos cek kontras & rentang terang di tema terang/gelap */
+  --chart-1: #0284c7;
+  --chart-grid: #e5e7eb;
+  --chart-text: #64748b;
+}
+
+.dark {
+  --chart-1: #0ea5e9;
+  --chart-grid: #1e293b;
+  --chart-text: #94a3b8;
+}
+
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: #f9fafb;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Angka rupiah dan stok sejajar rapi di tabel */
+td,
+th,
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================
+   AKSESIBILITAS
+   ========================= */
+
+/* Fokus keyboard selalu terlihat, di semua tombol, link, dan input. */
+:focus-visible {
+  outline: 3px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 1px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--color-ink-900);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Struk: hanya area struk yang dicetak */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible !important;
+  }
+  .print-area {
+    position: fixed;
+    inset: 0 auto auto 0;
+    margin: 0 !important;
+    width: 80mm;
+    box-shadow: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* =========================
+   MODE GELAP
+   Komponen lama memakai kelas warna terang; aturan di bawah ini
+   memetakannya ke warna gelap tanpa mengubah setiap komponen.
+   ========================= */
+
+.dark body {
+  background-color: #020617;
+  color: #e5e7eb;
+}
+
+.dark main,
+.dark .bg-gray-50 {
+  background-color: #020617 !important;
+}
+
+.dark .bg-white {
+  background-color: #0f172a !important;
+}
+
+.dark .bg-gray-100 {
+  background-color: #1e293b !important;
+}
+
+.dark .bg-gray-200 {
+  background-color: #334155 !important;
+}
+
+.dark .border-gray-50,
+.dark .border-gray-100,
+.dark .border-gray-200,
+.dark .border-gray-300,
+.dark .border-white,
+.dark .border-white\/10,
+.dark .border-white\/20 {
+  border-color: #1e293b !important;
+}
+
+.dark .text-gray-900,
+.dark .text-gray-800,
+.dark .text-gray-700 {
+  color: #f8fafc !important;
+}
+
+.dark .text-gray-600,
+.dark .text-gray-500 {
+  color: #cbd5e1 !important;
+}
+
+.dark .text-gray-400 {
+  color: #94a3b8 !important;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: #0b1324 !important;
+  border-color: #1e293b !important;
+  color: #f8fafc !important;
+}
+
+/* Kotak cari di header punya latar sendiri; input di dalamnya tetap transparan. */
+.dark input.bg-transparent {
+  background-color: transparent !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #64748b !important;
+}
+
+.dark thead,
+.dark .bg-brand-50\/50 {
+  background-color: #111c2e !important;
+}
+
+.dark tbody tr:hover {
+  background-color: #1e293b !important;
+}
+
+.dark .divide-gray-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #1e293b !important;
+}
+
+.dark .shadow-sm,
+.dark .shadow-md,
+.dark .shadow-lg,
+.dark .shadow-xl,
+.dark .shadow-2xl {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28) !important;
+}
+
+.dark .bg-brand-50 {
+  background-color: rgba(14, 165, 233, 0.12) !important;
+}
+
+.dark .text-brand-500,
+.dark .text-brand-600,
+.dark .text-brand-700 {
+  color: #7dd3fc !important;
+}
+
+.dark .border-brand-100 {
+  border-color: rgba(14, 165, 233, 0.25) !important;
+}
+
+.dark .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.12) !important;
+}
+
+.dark .text-emerald-500,
+.dark .text-emerald-600,
+.dark .text-emerald-700 {
+  color: #34d399 !important;
+}
+
+.dark .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+}
+
+.dark .text-amber-500,
+.dark .text-amber-600,
+.dark .text-amber-700 {
+  color: #fbbf24 !important;
+}
+
+.dark .border-amber-100 {
+  border-color: rgba(245, 158, 11, 0.25) !important;
+}
+
+.dark .bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.14) !important;
+}
+
+.dark .text-red-500,
+.dark .text-red-600,
+.dark .text-red-700 {
+  color: #f87171 !important;
+}
+
+.dark .border-red-100,
+.dark .border-red-200 {
+  border-color: rgba(239, 68, 68, 0.25) !important;
+}
+
+.dark .bg-black\/30,
+.dark .bg-black\/40,
+.dark .bg-slate-900\/40,
+.dark .bg-slate-900\/50 {
+  background-color: rgba(2, 6, 23, 0.75) !important;
+}
+
+.dark ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background-color: #2a3d55;
+  border-radius: 999px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background-color: #0f172a;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
