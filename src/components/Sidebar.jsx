@@ -9,6 +9,7 @@ import {
   MdRestartAlt,
 } from "react-icons/md";
 import ModalKonfirmasiAksi from "./UI/ModalKonfirmasiAksi";
+import { IconTile } from "./UI/AppIcon";
 import { useToast } from "./UI/ToastProvider";
 import { NAV_GROUPS, isActivePath } from "./layout/navigation";
 import api from "../Api/axiosInstance";
@@ -137,7 +138,6 @@ const Sidebar = ({ variant = "desktop", collapsed = false, setCollapsed, onClose
 
               <ul className="space-y-1">
                 {group.items.map((item) => {
-                  const Icon = item.icon;
                   const active = isActivePath(location.pathname, item.path);
 
                   if (item.children && !mini) {
@@ -151,14 +151,7 @@ const Sidebar = ({ variant = "desktop", collapsed = false, setCollapsed, onClose
                           className={`${itemClass(active)} w-full`}
                         >
                           <ActiveBar active={active} />
-                          <Icon
-                            size={21}
-                            className={
-                              active
-                                ? "text-brand-500 dark:text-brand-300"
-                                : "text-slate-500 group-hover:text-brand-500 dark:text-slate-400 dark:group-hover:text-brand-300"
-                            }
-                          />
+                          <IconTile name={item.glyph} hue={item.hue} size={32} iconSize={20} />
                           <span className="flex-1 text-left">{item.name}</span>
                           <MdKeyboardArrowDown
                             size={20}
@@ -205,14 +198,7 @@ const Sidebar = ({ variant = "desktop", collapsed = false, setCollapsed, onClose
                         className={itemClass(active)}
                       >
                         <ActiveBar active={active} />
-                        <Icon
-                          size={21}
-                          className={
-                            active
-                              ? "text-brand-500 dark:text-brand-300"
-                              : "text-slate-500 group-hover:text-brand-500 dark:text-slate-400 dark:group-hover:text-brand-300"
-                          }
-                        />
+                        <IconTile name={item.glyph} hue={item.hue} size={32} iconSize={20} />
                         {mini ? <span className="sr-only">{item.name}</span> : <span>{item.name}</span>}
                       </NavLink>
                     </li>

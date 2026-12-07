@@ -1,9 +1,10 @@
 // Komponen dasar yang dipakai berulang supaya semua halaman konsisten.
 import { FiAlertOctagon, FiAlertTriangle, FiCheckCircle, FiClock, FiInfo } from "react-icons/fi";
+import { IconTile } from "./AppIcon";
 
 export const btn = {
   primary:
-    "inline-flex items-center justify-center gap-2 h-11 px-4 rounded-xl bg-brand-500 text-white text-sm font-bold hover:bg-brand-600 active:scale-[0.98] transition disabled:opacity-50 disabled:cursor-not-allowed",
+    "inline-flex items-center justify-center gap-2 h-11 px-4 rounded-xl bg-linear-to-b from-brand-500 to-brand-600 text-white text-sm font-bold shadow-[0_8px_18px_-8px_rgba(2,119,182,0.7)] hover:from-brand-600 hover:to-brand-700 active:scale-[0.98] transition disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none",
   dark: "inline-flex items-center justify-center gap-2 h-11 px-4 rounded-xl bg-ink-900 text-white text-sm font-bold hover:bg-ink-800 active:scale-[0.98] transition disabled:opacity-50 disabled:cursor-not-allowed",
   secondary:
     "inline-flex items-center justify-center gap-2 h-11 px-4 rounded-xl bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-800 dark:text-slate-100 text-sm font-bold hover:bg-gray-50 dark:hover:bg-slate-700 active:scale-[0.98] transition disabled:opacity-50 disabled:cursor-not-allowed",
@@ -31,21 +32,25 @@ export const PageHeader = ({ title, description, actions, eyebrow }) => (
 
 export const Card = ({ as: Tag = "section", className = "", children, ...rest }) => (
   <Tag
-    className={`bg-white dark:bg-slate-900 rounded-2xl border border-gray-200/80 dark:border-slate-800 shadow-[0_1px_2px_rgba(15,34,56,0.04)] ${className}`}
+    className={`bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/70 dark:border-slate-800 shadow-[0_1px_2px_rgba(15,34,56,0.04),0_12px_32px_-20px_rgba(15,34,56,0.22)] ${className}`}
     {...rest}
   >
     {children}
   </Tag>
 );
 
-export const CardHeader = ({ title, description, action, icon: Icon, id }) => (
+// glyph + hue: ikon berwarna Lapak Britney di kiri judul (lihat AppIcon.jsx).
+export const CardHeader = ({ title, description, action, icon: Icon, glyph, hue = "sky", id }) => (
   <div className="flex items-start justify-between gap-3 px-5 pt-5 pb-3">
-    <div className="min-w-0">
-      <h2 id={id} className="flex items-center gap-2 text-[16px] font-extrabold text-gray-900 dark:text-white">
-        {Icon && <Icon className="text-brand-500 shrink-0" size={18} aria-hidden="true" />}
-        {title}
-      </h2>
-      {description && <p className="mt-0.5 text-[13px] text-gray-500 dark:text-slate-400">{description}</p>}
+    <div className="flex items-start gap-3 min-w-0">
+      {glyph && <IconTile name={glyph} hue={hue} size={36} />}
+      <div className="min-w-0">
+        <h2 id={id} className="flex items-center gap-2 text-[16px] font-extrabold text-gray-900 dark:text-white">
+          {Icon && !glyph && <Icon className="text-brand-500 shrink-0" size={18} aria-hidden="true" />}
+          {title}
+        </h2>
+        {description && <p className="mt-0.5 text-[13px] text-gray-500 dark:text-slate-400">{description}</p>}
+      </div>
     </div>
     {action}
   </div>
@@ -77,9 +82,10 @@ export const StatusBadge = ({ status, label }) => {
   );
 };
 
-export const EmptyState = ({ icon: Icon, title, description, action }) => (
+export const EmptyState = ({ icon: Icon, glyph, hue = "slate", title, description, action }) => (
   <div className="px-6 py-10 text-center">
-    {Icon && (
+    {glyph && <IconTile name={glyph} hue={hue} size={56} className="mx-auto mb-3" />}
+    {Icon && !glyph && (
       <div className="mx-auto mb-3 w-12 h-12 rounded-2xl bg-gray-100 dark:bg-slate-800 text-gray-500 flex items-center justify-center">
         <Icon size={22} aria-hidden="true" />
       </div>

@@ -8,22 +8,24 @@ import {
   MdLocalShipping,
   MdInsights,
   MdPerson,
+  MdPrint,
 } from "react-icons/md";
+import { FiFileText, FiHome, FiPackage } from "react-icons/fi";
 
 export const NAV_GROUPS = [
   {
     label: "Operasional",
     items: [
-      { name: "Dasbor", icon: MdDashboard, path: "/dasbor" },
-      { name: "Kasir", icon: MdPointOfSale, path: "/transaksi-baru" },
-      { name: "Log Transaksi", icon: MdReceiptLong, path: "/log-transaksi" },
+      { name: "Dasbor", icon: MdDashboard, glyph: "dasbor", hue: "sky", path: "/dasbor" },
+      { name: "Kasir", icon: MdPointOfSale, glyph: "kasir", hue: "blue", path: "/transaksi-baru" },
+      { name: "Log Transaksi", icon: MdReceiptLong, glyph: "struk", hue: "teal", path: "/log-transaksi" },
     ],
   },
   {
     label: "Persediaan",
     items: [
-      { name: "Inventaris Produk", icon: MdInventory2, path: "/inventaris" },
-      { name: "Pembelian Stok", icon: MdLocalShipping, path: "/pembelian" },
+      { name: "Inventaris Produk", icon: MdInventory2, glyph: "kotak", hue: "amber", path: "/inventaris" },
+      { name: "Pembelian Stok", icon: MdLocalShipping, glyph: "truk", hue: "violet", path: "/pembelian" },
     ],
   },
   {
@@ -32,6 +34,8 @@ export const NAV_GROUPS = [
       {
         name: "Laporan",
         icon: MdInsights,
+        glyph: "laporan",
+        hue: "rose",
         path: "/laporan",
         children: [
           { name: "Ringkasan", path: "/laporan" },
@@ -44,16 +48,20 @@ export const NAV_GROUPS = [
   },
   {
     label: "Akun",
-    items: [{ name: "Profil Admin", icon: MdPerson, path: "/profil-admin" }],
+    items: [
+      { name: "Struk & Printer", icon: MdPrint, glyph: "printer", hue: "emerald", path: "/pengaturan-struk" },
+      { name: "Profil Admin", icon: MdPerson, glyph: "pengguna", hue: "indigo", path: "/profil-admin" },
+    ],
   },
 ];
 
-// Menu bawah di HP: empat tujuan yang paling sering dipakai + tombol "Menu".
+// Menu bawah di HP: Kasir di tengah sebagai tombol utama, lalu tujuan yang paling sering dipakai.
+// Laporan, pembelian, dan profil ada di "Menu" serta di Menu utama dasbor.
 export const MOBILE_TABS = [
-  { name: "Dasbor", icon: MdDashboard, path: "/dasbor" },
-  { name: "Kasir", icon: MdPointOfSale, path: "/transaksi-baru" },
-  { name: "Stok", icon: MdInventory2, path: "/inventaris" },
-  { name: "Laporan", icon: MdInsights, path: "/laporan" },
+  { name: "Dasbor", icon: FiHome, path: "/dasbor" },
+  { name: "Transaksi", icon: FiFileText, path: "/log-transaksi" },
+  { name: "Kasir", icon: MdPointOfSale, path: "/transaksi-baru", utama: true },
+  { name: "Stok", icon: FiPackage, path: "/inventaris" },
 ];
 
 const TITLES = [
@@ -67,6 +75,7 @@ const TITLES = [
   ["/inventaris", "Inventaris Produk"],
   ["/pembelian", "Pembelian Stok"],
   ["/profil-admin", "Profil Admin"],
+  ["/pengaturan-struk", "Struk & Printer"],
 ];
 
 export const pageTitle = (pathname) =>

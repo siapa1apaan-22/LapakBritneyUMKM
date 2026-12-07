@@ -41,7 +41,7 @@
 | Komponen | Keterangan |
 | --- | --- |
 | **Kategori** | A. Business & Enterprise Digitalization |
-| **Tim** | _(nama tim)_ |
+| **Tim** | Kopken jo |
 | **Perguruan Tinggi** | Universitas Katolik De La Salle Manado |
 | **Status proyek** | Dalam pengembangan |
 | **Website** | https://lapak-britney-axis.vercel.app |
@@ -181,6 +181,8 @@ Diuji dengan browser Chrome otomatis (Playwright) pada lebar layar 1366/1440 px 
 Aplikasi memerlukan login admin. Username dan kata sandi akun demo dikirim melalui formulir pengumpulan resmi AXIS 2026, tidak ditulis di repository ini. Di kode, akun demo hanya disimpan dalam bentuk hash.
 
 ## 10. Tim Pengembang
+
+Tim **Kopken jo**, Universitas Katolik De La Salle Manado.
 
 | Nama | Peran | GitHub |
 | --- | --- | --- |

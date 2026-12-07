@@ -261,26 +261,32 @@ const TransaksiBaru = () => {
       {/* HP/tablet: bilah ringkas di atas menu bawah, buka panel pesanan sebagai lembar bawah */}
       {!layarLebar && (
         <>
-          <div className="fixed inset-x-0 bottom-16 z-20 px-3 pb-3 pointer-events-none">
+          {/* pb-8: memberi ruang untuk tombol Kasir bulat yang menonjol di menu bawah */}
+          <div className="fixed inset-x-0 bottom-16 z-20 px-3 pb-8 pointer-events-none">
             <button
               type="button"
               onClick={() => setPanelHpOpen(true)}
-              className="pointer-events-auto w-full h-14 rounded-2xl bg-ink-900 text-white shadow-xl flex items-center gap-3 px-4"
+              className="pointer-events-auto w-full h-[60px] rounded-2xl bg-[linear-gradient(135deg,#0c4a6e_0%,#082f49_100%)] text-white shadow-[0_18px_34px_-14px_rgba(8,47,73,0.85)] ring-1 ring-white/10 flex items-center gap-3 pl-4 pr-2.5"
               aria-label={`Buka pesanan: ${totalJumlah} barang, total ${formatRupiah(totalBayar)}`}
             >
-              <span className="relative">
-                <FiShoppingCart size={20} aria-hidden="true" />
-                {totalJumlah > 0 && (
-                  <span className="absolute -top-2 -right-2.5 min-w-5 h-5 px-1 rounded-full bg-brand-400 text-ink-950 text-[11px] font-extrabold flex items-center justify-center">
-                    {totalJumlah}
-                  </span>
-                )}
+              <span className="min-w-0 flex-1 text-left">
+                <span className="block text-[12px] font-semibold text-sky-100">
+                  {totalJumlah > 0 ? `${totalJumlah} barang ditambahkan` : "Keranjang masih kosong"}
+                </span>
+                <span className="tabular block text-[17px] leading-tight font-extrabold">{formatRupiah(totalBayar)}</span>
               </span>
-              <span className="flex-1 text-left text-sm font-bold">
-                {totalJumlah > 0 ? "Lanjut bayar" : "Lihat pesanan"}
+              <span className="inline-flex items-center gap-2 h-11 px-3.5 rounded-xl bg-white/10 ring-1 ring-white/15 text-[13px] font-extrabold">
+                <span className="relative mr-2">
+                  <FiShoppingCart size={19} aria-hidden="true" />
+                  {totalJumlah > 0 && (
+                    <span className="absolute -top-2 -right-2.5 min-w-5 h-5 px-1 rounded-full bg-sky-300 text-ink-950 text-[11px] font-extrabold flex items-center justify-center">
+                      {totalJumlah}
+                    </span>
+                  )}
+                </span>
+                {totalJumlah > 0 ? "Bayar" : "Lihat"}
+                <FiChevronUp aria-hidden="true" />
               </span>
-              <span className="tabular text-[15px] font-extrabold">{formatRupiah(totalBayar)}</span>
-              <FiChevronUp aria-hidden="true" />
             </button>
           </div>
 

@@ -53,7 +53,7 @@ const MainLayout = ({ children }) => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-slate-950">
+    <div className="min-h-screen bg-[#f3f7fb] dark:bg-slate-950">
       <a href="#konten" className="skip-link">
         Lewati ke konten utama
       </a>
@@ -81,35 +81,68 @@ const MainLayout = ({ children }) => {
         className={`min-h-screen flex flex-col transition-[padding] duration-300 ${collapsed ? "lg:pl-20" : "lg:pl-64"}`}
       >
         <Header onOpenMenu={() => setDrawerOpen(true)} />
-        <main id="konten" tabIndex={-1} className="flex-1 pb-24 lg:pb-0 focus:outline-none">
+        <main id="konten" tabIndex={-1} className="relative isolate flex-1 pb-28 lg:pb-0 focus:outline-none">
+          {/* Semburat biru lembut di bagian atas halaman */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-80 -z-10 bg-linear-to-b from-brand-100/70 via-brand-50/40 to-transparent dark:from-brand-500/10 dark:via-transparent"
+          />
           {children}
         </main>
       </div>
 
-      {/* Menu bawah HP */}
+      {/* Menu bawah HP: Kasir di tengah sebagai tombol utama yang menonjol */}
       <nav
         aria-label="Menu cepat"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-[#0b1726]/95 backdrop-blur border-t border-gray-200 dark:border-slate-800 pb-[env(safe-area-inset-bottom)]"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-[#0b1726]/95 backdrop-blur border-t border-slate-200/80 dark:border-slate-800 shadow-[0_-10px_30px_-20px_rgba(15,34,56,0.35)] pb-[env(safe-area-inset-bottom)]"
       >
         <ul className="grid grid-cols-5">
           {MOBILE_TABS.map((tab) => {
             const Icon = tab.icon;
             const active = isActivePath(location.pathname, tab.path);
+
+            if (tab.utama) {
+              return (
+                <li key={tab.path} className="relative">
+                  <NavLink
+                    to={tab.path}
+                    aria-current={active ? "page" : undefined}
+                    className={`group flex flex-col items-center justify-end h-16 pb-2 text-[11px] font-bold ${
+                      active ? "text-brand-600" : "text-gray-600 dark:text-slate-300"
+                    }`}
+                  >
+                    <span
+                      className="absolute -top-6 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-linear-to-b from-brand-400 via-brand-500 to-brand-700 text-white flex items-center justify-center ring-[5px] ring-white dark:ring-[#0b1726] shadow-[0_12px_24px_-10px_rgba(2,119,182,0.9)] group-active:scale-95 transition"
+                      aria-hidden="true"
+                    >
+                      <Icon size={25} />
+                    </span>
+                    {tab.name}
+                  </NavLink>
+                </li>
+              );
+            }
+
             return (
               <li key={tab.path}>
                 <NavLink
                   to={tab.path}
                   aria-current={active ? "page" : undefined}
-                  className={`flex flex-col items-center justify-center gap-0.5 h-16 text-[11px] font-bold ${
+                  className={`relative flex flex-col items-center justify-center gap-1 h-16 text-[11px] font-bold ${
                     active ? "text-brand-600" : "text-gray-500 dark:text-slate-400"
                   }`}
                 >
                   <span
-                    className={`flex items-center justify-center w-12 h-7 rounded-full ${active ? "bg-brand-50" : ""}`}
+                    className={`flex items-center justify-center w-12 h-8 rounded-xl transition-colors ${
+                      active ? "bg-brand-50 dark:bg-brand-500/15" : ""
+                    }`}
                   >
-                    <Icon size={21} />
+                    <Icon size={20} strokeWidth={active ? 2.4 : 2} />
                   </span>
                   {tab.name}
+                  {active && (
+                    <span aria-hidden="true" className="absolute bottom-1 h-[3px] w-5 rounded-full bg-brand-500" />
+                  )}
                 </NavLink>
               </li>
             );
@@ -118,10 +151,10 @@ const MainLayout = ({ children }) => {
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="w-full flex flex-col items-center justify-center gap-0.5 h-16 text-[11px] font-bold text-gray-500 dark:text-slate-400"
+              className="w-full flex flex-col items-center justify-center gap-1 h-16 text-[11px] font-bold text-gray-500 dark:text-slate-400"
               aria-label="Buka semua menu"
             >
-              <span className="flex items-center justify-center w-12 h-7 rounded-full">
+              <span className="flex items-center justify-center w-12 h-8 rounded-xl">
                 <MdMenu size={21} />
               </span>
               Menu

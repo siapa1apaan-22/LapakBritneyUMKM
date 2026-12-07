@@ -2,6 +2,8 @@ import { forwardRef, useMemo } from "react";
 import { FiPackage, FiPlus, FiSearch } from "react-icons/fi";
 import { formatRupiah } from "./formatRupiah";
 import { Card } from "../UI/kit";
+import { IconTile } from "../UI/AppIcon";
+import { ikonKategori } from "../UI/appIconData";
 
 // Satu kartu = satu tombol besar, mudah diketuk di HP dan bisa dipilih dengan keyboard.
 const ProdukTile = ({ produk, jumlahDiKeranjang, onTambahItem }) => {
@@ -17,10 +19,10 @@ const ProdukTile = ({ produk, jumlahDiKeranjang, onTambahItem }) => {
       onClick={() => onTambahItem(produk)}
       disabled={habis || penuh}
       aria-label={`${produk.nama}, ${formatRupiah(produk.harga)}, stok ${stok}${jumlahDiKeranjang ? `, ${jumlahDiKeranjang} di keranjang` : ""}`}
-      className={`group relative flex flex-col text-left rounded-xl border p-3 sm:p-3.5 min-h-[124px] transition ${
+      className={`group relative flex flex-col text-left rounded-2xl border p-3 sm:p-3.5 min-h-[150px] transition ${
         jumlahDiKeranjang > 0
-          ? "border-brand-500 bg-brand-50/60 dark:bg-brand-500/10"
-          : "border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-brand-300 hover:shadow-sm"
+          ? "border-brand-500 bg-brand-50/60 dark:bg-brand-500/10 shadow-[0_10px_24px_-16px_rgba(2,119,182,0.8)]"
+          : "border-slate-200/80 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-brand-300 hover:shadow-[0_12px_28px_-18px_rgba(15,34,56,0.35)]"
       } disabled:cursor-not-allowed disabled:opacity-55 disabled:hover:shadow-none active:scale-[0.98]`}
     >
       {jumlahDiKeranjang > 0 && (
@@ -29,10 +31,13 @@ const ProdukTile = ({ produk, jumlahDiKeranjang, onTambahItem }) => {
         </span>
       )}
 
-      <span className="text-[11px] font-bold uppercase tracking-wide text-gray-500 truncate">
-        {produk.kategori || "Tanpa kategori"}
+      <span className="flex items-center gap-2 min-w-0">
+        <IconTile {...ikonKategori(produk.kategori)} size={34} />
+        <span className="min-w-0 text-[10.5px] leading-tight font-bold uppercase tracking-wide text-gray-500 line-clamp-2">
+          {produk.kategori || "Tanpa kategori"}
+        </span>
       </span>
-      <span className="mt-0.5 text-[14px] font-bold leading-snug text-gray-900 dark:text-white line-clamp-2">
+      <span className="mt-2 text-[14px] font-bold leading-snug text-gray-900 dark:text-white line-clamp-2">
         {produk.nama}
       </span>
 
@@ -52,7 +57,7 @@ const ProdukTile = ({ produk, jumlahDiKeranjang, onTambahItem }) => {
         {!habis && (
           <span
             aria-hidden="true"
-            className="w-8 h-8 shrink-0 rounded-lg bg-brand-500 text-white flex items-center justify-center group-hover:bg-brand-600 group-disabled:bg-gray-300"
+            className="w-9 h-9 shrink-0 rounded-xl bg-linear-to-b from-brand-500 to-brand-600 text-white flex items-center justify-center shadow-[0_6px_14px_-6px_rgba(2,119,182,0.8)] group-hover:from-brand-600 group-hover:to-brand-700 group-disabled:from-gray-300 group-disabled:to-gray-300"
           >
             <FiPlus size={16} />
           </span>
@@ -156,7 +161,7 @@ const TransaksiProdukPicker = forwardRef(
                 aria-pressed={kategoriAktif === kategori}
                 className={`shrink-0 h-9 px-3.5 rounded-full text-[13px] font-bold border transition ${
                   kategoriAktif === kategori
-                    ? "bg-ink-900 text-white border-ink-900"
+                    ? "bg-brand-600 text-white border-brand-600 shadow-[0_6px_14px_-8px_rgba(3,105,161,0.9)]"
                     : "bg-white dark:bg-slate-900 text-gray-700 dark:text-slate-300 border-gray-300 dark:border-slate-700 hover:bg-gray-50"
                 }`}
               >
@@ -170,7 +175,7 @@ const TransaksiProdukPicker = forwardRef(
           {loading ? (
             <div className="grid grid-cols-2 md:grid-cols-3 2xl:grid-cols-4 gap-3">
               {Array.from({ length: 8 }).map((_, i) => (
-                <div key={i} className="h-[124px] rounded-xl bg-gray-100 dark:bg-slate-800 animate-pulse" />
+                <div key={i} className="h-[150px] rounded-2xl bg-gray-100 dark:bg-slate-800 animate-pulse" />
               ))}
             </div>
           ) : produkTampil.length === 0 ? (

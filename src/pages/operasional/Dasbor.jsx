@@ -1,16 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  FiAlertOctagon,
-  FiAlertTriangle,
-  FiArrowRight,
-  FiClock,
-  FiRefreshCw,
-  FiShoppingBag,
-  FiTrendingUp,
-  FiAward,
-  FiTruck,
-} from "react-icons/fi";
+import { FiArrowRight, FiChevronRight, FiRefreshCw, FiTruck } from "react-icons/fi";
 import { MdPointOfSale } from "react-icons/md";
 import { Bar, BarChart, CartesianGrid, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
@@ -19,6 +9,9 @@ import { inventarisApi } from "../../Api/inventarisApi";
 import ResponsiveWrapper from "../../components/UI/ResponsiveWrapper";
 import { useToast } from "../../components/UI/ToastProvider";
 import { Card, CardHeader, EmptyState, PageHeader, Skeleton, StatusBadge, btn } from "../../components/UI/kit";
+import { AppIcon, IconTile } from "../../components/UI/AppIcon";
+import { ikonKategori } from "../../components/UI/appIconData";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { formatMetode, formatNoTransaksi, formatRupiah } from "../../utils/transaksiFormat";
 
 const initialData = {
@@ -66,35 +59,139 @@ const hariLabel = (tanggal) => {
   return new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short" }).format(d);
 };
 
-const StatTile = ({ label, value, note, tone = "default", loading }) => (
-  <Card
-    className={`p-4 sm:p-5 ${tone === "hero" ? "!bg-linear-to-br from-brand-600 to-blue-800 !border-transparent text-white" : ""}`}
+// Kartu utama: pendapatan dan keuntungan hari ini di atas gradasi biru tua.
+// Teks putih dan sky-100 di atas #0369a1 ke #0c4a6e tetap di atas kontras 4,5:1.
+const HeroCard = ({ pendapatan, keuntungan, loading }) => (
+  <section
+    aria-labelledby="judul-pendapatan"
+    className="col-span-2 relative overflow-hidden rounded-3xl p-5 sm:p-6 text-white bg-[linear-gradient(135deg,#0369a1_0%,#075985_55%,#0c4a6e_100%)] shadow-[0_22px_44px_-24px_rgba(3,105,161,0.95)]"
   >
-    <p
-      className={`text-[12px] sm:text-[13px] font-bold ${tone === "hero" ? "text-brand-100" : "text-gray-500 dark:text-slate-400"}`}
-    >
-      {label}
-    </p>
-    {loading ? (
-      <Skeleton className="h-8 w-28 mt-2" />
-    ) : (
-      <p
-        className={`tabular mt-1 text-[22px] sm:text-[28px] leading-tight font-extrabold tracking-tight ${
-          tone === "hero" ? "text-white" : "text-gray-900 dark:text-white"
-        }`}
+    <span
+      aria-hidden="true"
+      className="absolute -right-16 -bottom-24 w-64 h-64 rounded-full bg-[radial-gradient(circle_at_35%_35%,rgba(56,189,248,0.38),rgba(14,165,233,0)_70%)]"
+    />
+    <span aria-hidden="true" className="absolute -right-8 -top-14 w-40 h-40 rounded-full border-[22px] border-white/[0.06]" />
+    <span aria-hidden="true" className="absolute right-28 top-6 w-2 h-2 rounded-full bg-sky-300/70" />
+    <span aria-hidden="true" className="absolute right-16 top-16 w-1.5 h-1.5 rounded-full bg-white/50" />
+
+    <div className="relative flex items-start justify-between gap-3">
+      <div className="min-w-0">
+        <p id="judul-pendapatan" className="text-[13px] font-bold text-sky-100">
+          Pendapatan hari ini
+        </p>
+        {loading ? (
+          <Skeleton className="h-9 w-40 mt-2 !bg-white/20" />
+        ) : (
+          <p className="tabular mt-1 text-[30px] sm:text-[34px] leading-tight font-extrabold tracking-tight">
+            {formatRupiah(pendapatan)}
+          </p>
+        )}
+        <p className="mt-0.5 text-[12.5px] text-sky-100">Dari transaksi lunas</p>
+      </div>
+      <span className="w-12 h-12 shrink-0 rounded-2xl bg-white/10 ring-1 ring-white/20 flex items-center justify-center">
+        <AppIcon name="koin" hue="sky" size={28} />
+      </span>
+    </div>
+
+    <div className="relative mt-4 pt-4 border-t border-white/15 flex items-end justify-between gap-3">
+      <div className="min-w-0">
+        <p className="text-[12.5px] text-sky-100">Keuntungan hari ini</p>
+        {loading ? (
+          <Skeleton className="h-6 w-28 mt-1 !bg-white/20" />
+        ) : (
+          <p className="tabular text-[18px] font-extrabold leading-tight">{formatRupiah(keuntungan)}</p>
+        )}
+        <p className="text-[12px] text-sky-100">Pendapatan − harga beli</p>
+      </div>
+      <Link
+        to="/laporan/keuangan"
+        className="shrink-0 inline-flex items-center gap-1 h-9 px-3.5 rounded-full bg-white text-brand-700 text-[13px] font-extrabold hover:bg-sky-50 transition"
       >
-        {value}
-      </p>
-    )}
-    {note && (
-      <p
-        className={`mt-1 text-[12px] sm:text-[13px] ${tone === "hero" ? "text-brand-100" : "text-gray-500 dark:text-slate-400"}`}
-      >
-        {note}
-      </p>
-    )}
-  </Card>
+        Laporan <FiChevronRight aria-hidden="true" />
+      </Link>
+    </div>
+  </section>
 );
+
+const StatTile = ({ label, value, note, glyph, hue, loading, to }) => {
+  const isi = (
+    <>
+      <div className="flex items-start justify-between gap-2">
+        <IconTile name={glyph} hue={hue} size={42} />
+        {to && <FiChevronRight className="text-gray-400 mt-1" aria-hidden="true" />}
+      </div>
+      <div className="mt-auto pt-3">
+        <p className="text-[12.5px] sm:text-[13px] font-bold text-gray-500 dark:text-slate-400">{label}</p>
+        {loading ? (
+          <Skeleton className="h-8 w-16 mt-1" />
+        ) : (
+          <p className="tabular text-[26px] sm:text-[32px] leading-tight font-extrabold tracking-tight text-gray-900 dark:text-white">
+            {value}
+          </p>
+        )}
+        {note && <p className="mt-0.5 text-[12px] sm:text-[13px] text-gray-500 dark:text-slate-400">{note}</p>}
+      </div>
+    </>
+  );
+  return to ? (
+    <Card
+      as={Link}
+      to={to}
+      className="flex flex-col h-full p-4 sm:p-5 hover:border-brand-200 hover:-translate-y-0.5 transition"
+    >
+      {isi}
+    </Card>
+  ) : (
+    <Card className="flex flex-col h-full p-4 sm:p-5">{isi}</Card>
+  );
+};
+
+// Menu utama di HP dan tablet: pintasan ke pekerjaan yang paling sering.
+const MenuUtama = ({ saranCount }) => {
+  const menu = [
+    { to: "/transaksi-baru", glyph: "kasir", hue: "blue", title: "Kasir", text: "Catat penjualan baru" },
+    { to: "/inventaris", glyph: "kotak", hue: "amber", title: "Inventaris", text: "Cek dan tambah barang" },
+    {
+      to: "/pembelian",
+      glyph: "truk",
+      hue: "violet",
+      title: "Pembelian stok",
+      text: "Catat barang masuk",
+      pill: saranCount > 0 ? `${saranCount} saran` : null,
+    },
+    { to: "/laporan", glyph: "laporan", hue: "rose", title: "Laporan", text: "Untung rugi dan rekap" },
+  ];
+  return (
+    <section aria-labelledby="judul-menu-utama" className="lg:hidden mb-5">
+      <h2 id="judul-menu-utama" className="mb-2.5 text-[16px] font-extrabold text-gray-900 dark:text-white">
+        Menu utama
+      </h2>
+      <ul className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {menu.map((m) => (
+          <li key={m.to}>
+            <Card
+              as={Link}
+              to={m.to}
+              className="relative flex flex-col h-full p-3.5 hover:border-brand-200 active:scale-[0.98] transition"
+            >
+              <span className="flex items-start justify-between gap-2">
+                <IconTile name={m.glyph} hue={m.hue} size={40} />
+                {m.pill && (
+                  <span className="inline-flex items-center gap-1 h-6 px-2 rounded-full bg-amber-50 text-amber-800 text-[11px] font-bold border border-amber-200">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500" aria-hidden="true" />
+                    {m.pill}
+                  </span>
+                )}
+              </span>
+              <span className="mt-3 text-[14px] font-extrabold text-gray-900 dark:text-white">{m.title}</span>
+              <span className="text-[12px] text-gray-500 dark:text-slate-400">{m.text}</span>
+            </Card>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+};
 
 const ChartTooltip = ({ active, payload }) => {
   if (!active || !payload?.length) return null;
@@ -113,6 +210,7 @@ const ChartTooltip = ({ active, payload }) => {
 
 const Dasbor = () => {
   const toast = useToast();
+  const layarLebar = useMediaQuery("(min-width: 1024px)");
   const [data, setData] = useState(initialData);
   const [saran, setSaran] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -154,8 +252,8 @@ const Dasbor = () => {
   const tindakan = [
     habis.length > 0 && {
       key: "habis",
-      icon: FiAlertOctagon,
-      tone: "text-red-700 bg-red-50 dark:bg-red-500/10",
+      glyph: "habis",
+      hue: "rose",
       title: `${r.stok_habis} produk habis`,
       text: habis.map((p) => p.nama).join(", "),
       to: "/inventaris?status=habis",
@@ -163,8 +261,8 @@ const Dasbor = () => {
     },
     menipis.length > 0 && {
       key: "menipis",
-      icon: FiAlertTriangle,
-      tone: "text-amber-700 bg-amber-50 dark:bg-amber-500/10",
+      glyph: "menipis",
+      hue: "amber",
       title: `${r.stok_menipis - r.stok_habis} produk menipis`,
       text: menipis.map((p) => `${p.nama} (${p.stok} ${p.satuan})`).join(", "),
       to: "/inventaris?status=menipis",
@@ -172,8 +270,8 @@ const Dasbor = () => {
     },
     r.transaksi_belum_bayar > 0 && {
       key: "bayar",
-      icon: FiClock,
-      tone: "text-brand-700 bg-brand-50 dark:bg-brand-500/10",
+      glyph: "kartu",
+      hue: "blue",
       title: `${r.transaksi_belum_bayar} transfer belum dibayar`,
       text: "Cocokkan bukti transfer lalu tandai lunas.",
       to: "/log-transaksi?status=belum_bayar",
@@ -193,64 +291,62 @@ const Dasbor = () => {
         title={`${sapaan()}, ${(admin.nama_lengkap || "Admin").split(" ")[0]}`}
         description="Ringkasan penjualan dan stok Lapak Britney hari ini."
         actions={
-          <>
-            <button
-              type="button"
-              onClick={muat}
-              disabled={loading}
-              className={`${btn.secondary} max-sm:hidden`}
-              aria-label="Muat ulang dasbor"
-            >
-              <FiRefreshCw className={loading ? "animate-spin" : ""} aria-hidden="true" />
-              <span className="hidden sm:inline">Muat ulang</span>
-            </button>
-            <Link to="/pembelian" className={btn.secondary}>
-              <FiTruck aria-hidden="true" />
-              Catat pembelian
-            </Link>
-            <Link to="/transaksi-baru" className={btn.primary}>
-              <MdPointOfSale size={18} aria-hidden="true" />
-              Buka kasir
-            </Link>
-          </>
+          layarLebar && (
+            <>
+              <button
+                type="button"
+                onClick={muat}
+                disabled={loading}
+                className={`${btn.secondary} max-sm:hidden`}
+                aria-label="Muat ulang dasbor"
+              >
+                <FiRefreshCw className={loading ? "animate-spin" : ""} aria-hidden="true" />
+                <span className="hidden sm:inline">Muat ulang</span>
+              </button>
+              <Link to="/pembelian" className={btn.secondary}>
+                <FiTruck aria-hidden="true" />
+                Catat pembelian
+              </Link>
+              <Link to="/transaksi-baru" className={btn.primary}>
+                <MdPointOfSale size={18} aria-hidden="true" />
+                Buka kasir
+              </Link>
+            </>
+          )
         }
       />
 
       {/* Angka utama hari ini */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-4 sm:mb-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-5 sm:mb-6">
+        <HeroCard pendapatan={r.pendapatan_hari_ini} keuntungan={r.keuntungan_hari_ini} loading={loading} />
         <StatTile
-          tone="hero"
-          label="Pendapatan hari ini"
-          value={formatRupiah(r.pendapatan_hari_ini)}
-          note="Dari transaksi lunas"
-          loading={loading}
-        />
-        <StatTile
-          label="Keuntungan hari ini"
-          value={formatRupiah(r.keuntungan_hari_ini)}
-          note="Pendapatan − harga beli"
-          loading={loading}
-        />
-        <StatTile
+          glyph="tas"
+          hue="violet"
           label="Transaksi hari ini"
           value={r.transaksi_hari_ini}
           note={`${r.produk_aktif} produk aktif`}
           loading={loading}
         />
         <StatTile
+          glyph="jam"
+          hue="amber"
           label="Belum dibayar"
           value={r.transaksi_belum_bayar}
           note="Transfer menunggu verifikasi"
           loading={loading}
+          to="/log-transaksi?status=belum_bayar"
         />
       </div>
+
+      <MenuUtama saranCount={saran.length} />
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-6 mb-4 sm:mb-6">
         {/* Grafik pendapatan 7 hari */}
         <Card className="xl:col-span-2 flex flex-col" aria-labelledby="judul-grafik">
           <CardHeader
             id="judul-grafik"
-            icon={FiTrendingUp}
+            glyph="laporan"
+            hue="sky"
             title="Pendapatan 7 hari terakhir"
             description={`Total ${formatRupiah(totalMinggu)} dari transaksi lunas.`}
           />
@@ -316,7 +412,8 @@ const Dasbor = () => {
         <Card aria-labelledby="judul-tindakan">
           <CardHeader
             id="judul-tindakan"
-            icon={FiAlertTriangle}
+            glyph="menipis"
+            hue="amber"
             title="Perlu tindakan"
             description="Diurutkan dari yang paling mendesak."
           />
@@ -327,23 +424,21 @@ const Dasbor = () => {
             </div>
           ) : tindakan.length === 0 && saran.length === 0 ? (
             <EmptyState
-              icon={FiAward}
+              glyph="sukses"
+              hue="emerald"
               title="Semua aman"
               description="Tidak ada stok kritis atau pembayaran tertunda."
             />
           ) : (
             <ul className="px-3 pb-3 space-y-1">
               {tindakan.map((t) => {
-                const Icon = t.icon;
                 return (
                   <li key={t.key}>
                     <Link
                       to={t.to}
                       className="flex items-start gap-3 rounded-xl p-3 hover:bg-gray-50 dark:hover:bg-slate-800 group"
                     >
-                      <span className={`w-9 h-9 shrink-0 rounded-xl flex items-center justify-center ${t.tone}`}>
-                        <Icon size={17} aria-hidden="true" />
-                      </span>
+                      <IconTile name={t.glyph} hue={t.hue} size={40} />
                       <span className="min-w-0 flex-1">
                         <span className="block text-sm font-bold text-gray-900 dark:text-white">{t.title}</span>
                         <span className="block text-[13px] text-gray-500 dark:text-slate-400 line-clamp-2">
@@ -359,8 +454,11 @@ const Dasbor = () => {
               })}
 
               {saran.length > 0 && (
-                <li className="mt-2 rounded-xl border border-dashed border-brand-200 bg-brand-50/60 dark:bg-brand-500/5 p-3">
-                  <p className="text-sm font-bold text-gray-900 dark:text-white">Saran restok minggu ini</p>
+                <li className="mt-2 rounded-2xl border border-dashed border-brand-200 bg-brand-50/60 dark:bg-brand-500/5 p-3">
+                  <p className="flex items-center gap-2 text-sm font-bold text-gray-900 dark:text-white">
+                    <AppIcon name="troli" hue="sky" size={20} />
+                    Saran restok minggu ini
+                  </p>
                   <p className="text-[13px] text-gray-600 dark:text-slate-400 mt-0.5">
                     {saran.length} produk diperkirakan habis dalam 7 hari. Perkiraan biaya{" "}
                     <span className="tabular font-bold text-gray-900 dark:text-white">{formatRupiah(biayaRestok)}</span>
@@ -382,7 +480,8 @@ const Dasbor = () => {
         <Card className="xl:col-span-2" aria-labelledby="judul-terbaru">
           <CardHeader
             id="judul-terbaru"
-            icon={FiShoppingBag}
+            glyph="struk"
+            hue="teal"
             title="Transaksi terbaru"
             action={
               <Link to="/log-transaksi" className={btn.ghost}>
@@ -398,7 +497,8 @@ const Dasbor = () => {
             </div>
           ) : (data.transaksi_terbaru || []).length === 0 ? (
             <EmptyState
-              icon={FiShoppingBag}
+              glyph="struk"
+              hue="teal"
               title="Belum ada transaksi"
               description="Transaksi dari kasir akan tampil di sini."
             />
@@ -408,8 +508,13 @@ const Dasbor = () => {
                 <li key={t.id}>
                   <Link
                     to={`/log-transaksi?detail=${t.id}`}
-                    className="flex items-center gap-3 px-5 py-3 hover:bg-gray-50 dark:hover:bg-slate-800/60"
+                    className="flex items-center gap-3 px-4 sm:px-5 py-3 hover:bg-gray-50 dark:hover:bg-slate-800/60"
                   >
+                    <IconTile
+                      name={t.metode_pembayaran === "tunai" ? "dompet" : "kartu"}
+                      hue={t.metode_pembayaran === "tunai" ? "emerald" : "blue"}
+                      size={40}
+                    />
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center gap-2">
                         <span className="text-sm font-bold text-gray-900 dark:text-white">
@@ -443,7 +548,8 @@ const Dasbor = () => {
         <Card aria-labelledby="judul-terlaris">
           <CardHeader
             id="judul-terlaris"
-            icon={FiAward}
+            glyph="naik"
+            hue="emerald"
             title="Produk terlaris"
             description="Jumlah terjual dari transaksi lunas."
           />
@@ -456,26 +562,29 @@ const Dasbor = () => {
           ) : (
             <ol className="px-5 pb-5 space-y-4">
               {terlaris.map((p, i) => (
-                <li key={p.id}>
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span className="min-w-0 text-sm font-bold text-gray-900 dark:text-white truncate">
-                      <span className="text-gray-500 mr-1.5">{i + 1}.</span>
-                      {p.nama}
-                    </span>
-                    <span className="tabular text-[13px] font-bold text-gray-700 dark:text-slate-200 whitespace-nowrap">
-                      {p.total_terjual} {p.satuan}
-                    </span>
+                <li key={p.id} className="flex items-start gap-3">
+                  <IconTile {...ikonKategori(p.kategori)} size={36} />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <span className="min-w-0 text-sm font-bold text-gray-900 dark:text-white truncate">
+                        <span className="text-gray-500 mr-1.5">{i + 1}.</span>
+                        {p.nama}
+                      </span>
+                      <span className="tabular text-[13px] font-bold text-gray-700 dark:text-slate-200 whitespace-nowrap">
+                        {p.total_terjual} {p.satuan}
+                      </span>
+                    </div>
+                    <div className="mt-1.5 h-2 rounded-full bg-gray-100 dark:bg-slate-800" aria-hidden="true">
+                      <div
+                        className="h-2 rounded-full"
+                        style={{
+                          width: `${(Number(p.total_terjual) / maksTerjual) * 100}%`,
+                          background: "var(--chart-1)",
+                        }}
+                      />
+                    </div>
+                    <p className="tabular mt-1 text-[12px] text-gray-500">{formatRupiah(p.total_pendapatan)}</p>
                   </div>
-                  <div className="mt-1.5 h-2 rounded-full bg-gray-100 dark:bg-slate-800" aria-hidden="true">
-                    <div
-                      className="h-2 rounded-full"
-                      style={{
-                        width: `${(Number(p.total_terjual) / maksTerjual) * 100}%`,
-                        background: "var(--chart-1)",
-                      }}
-                    />
-                  </div>
-                  <p className="tabular mt-1 text-[12px] text-gray-500">{formatRupiah(p.total_pendapatan)}</p>
                 </li>
               ))}
             </ol>

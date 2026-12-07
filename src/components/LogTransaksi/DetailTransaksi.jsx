@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
 import { FaWhatsapp } from "react-icons/fa";
-import { FiCheckCircle, FiDownload, FiImage, FiRotateCcw, FiUpload, FiX } from "react-icons/fi";
+import { FiCheckCircle, FiDownload, FiImage, FiPrinter, FiRotateCcw, FiUpload, FiX } from "react-icons/fi";
 import { transaksiApi } from "../../Api/transaksiApi";
-import { nomorWa, teksStruk } from "../Transaksi/StrukTransaksi";
+import { nomorWa, teksStruk } from "../../utils/teksStruk";
+import AreaCetak from "../Struk/AreaCetak";
+import { usePengaturanStruk } from "../../hooks/usePengaturanStruk";
+import { cetakStruk, namaKasir } from "../../utils/pengaturanStruk";
 import Dialog from "../UI/Dialog";
 import FormError from "../UI/FormError";
 import ModalKonfirmasiAksi from "../UI/ModalKonfirmasiAksi";
@@ -137,6 +140,7 @@ const BuktiTransfer = ({ trx, onTersimpan }) => {
 
 const DetailTransaksi = ({ id, onClose, onBerubah }) => {
   const toast = useToast();
+  const pengaturan = usePengaturanStruk();
   const [trx, setTrx] = useState(null);
   const [gagal, setGagal] = useState("");
   const [konfirmasi, setKonfirmasi] = useState(null);
@@ -181,7 +185,7 @@ const DetailTransaksi = ({ id, onClose, onBerubah }) => {
   const transfer = trx && trx.metode_pembayaran !== "tunai";
   const tanpaBukti = transfer && !trx.gambar_bukti_bayar;
   const wa = trx ? nomorWa(trx.no_whatsapp) : "";
-  const waUrl = trx?.detail ? `https://wa.me/${wa}?text=${encodeURIComponent(teksStruk(trx))}` : "#";
+  const waUrl = trx?.detail ? `https://wa.me/${wa}?text=${encodeURIComponent(teksStruk(trx, pengaturan))}` : "#";
 
   return (
     <>
@@ -285,27 +289,40 @@ const DetailTransaksi = ({ id, onClose, onBerubah }) => {
 
         {trx && (
           <div className="grid grid-cols-2 sm:flex sm:justify-end gap-2 border-t border-gray-100 dark:border-slate-800 bg-gray-50 dark:bg-slate-900 px-5 py-4">
+            <button type="button" onClick={() => cetakStruk(pengaturan.ukuran_kertas)} className={btn.secondary}>
+              <FiPrinter aria-hidden="true" />
+              Cetak struk
+            </button>
             <a href={waUrl} target="_blank" rel="noreferrer" className={btn.secondary}>
               <FaWhatsapp aria-hidden="true" className="text-[#128c4b]" />
               {wa ? "Kirim struk" : "Bagikan struk"}
             </a>
             {transfer && trx.status_pembayaran === "belum_bayar" ? (
-              <button type="button" onClick={() => setKonfirmasi("lunas")} className={btn.primary}>
+              <button
+                type="button"
+                onClick={() => setKonfirmasi("lunas")}
+                className={`${btn.primary} col-span-2 sm:col-span-1`}
+              >
                 <FiCheckCircle aria-hidden="true" />
                 Tandai lunas
               </button>
             ) : transfer ? (
-              <button type="button" onClick={() => setKonfirmasi("belum_bayar")} className={btn.secondary}>
+              <button
+                type="button"
+                onClick={() => setKonfirmasi("belum_bayar")}
+                className={`${btn.secondary} col-span-2 sm:col-span-1`}
+              >
                 <FiRotateCcw aria-hidden="true" />
                 Batalkan lunas
               </button>
             ) : (
-              <button type="button" onClick={onClose} className={btn.primary}>
+              <button type="button" onClick={onClose} className={`${btn.primary} col-span-2 sm:col-span-1`}>
                 Selesai
               </button>
             )}
           </div>
         )}
+        {trx?.detail && <AreaCetak transaksi={trx} pengaturan={pengaturan} kasir={trx.nama_admin || namaKasir()} />}
       </Dialog>
 
       <ModalKonfirmasiAksi

@@ -18,6 +18,8 @@ import {
   statusStok,
 } from "../../components/UI/kit";
 import { formatRupiah } from "../../utils/transaksiFormat";
+import { IconTile } from "../../components/UI/AppIcon";
+import { ikonKategori } from "../../components/UI/appIconData";
 
 const STATUS_TAB = [
   { value: "", label: "Semua", key: "semua" },
@@ -246,7 +248,7 @@ const InventarisProduk = () => {
                   onClick={() => ubahParam({ status: t.value })}
                   className={`h-9 px-3.5 rounded-full border text-[13px] font-bold transition ${
                     aktif
-                      ? "bg-ink-900 border-ink-900 text-white dark:bg-brand-500 dark:border-brand-500"
+                      ? "bg-brand-600 border-brand-600 text-white shadow-[0_6px_14px_-8px_rgba(3,105,161,0.9)] dark:bg-brand-500 dark:border-brand-500"
                       : "bg-white dark:bg-slate-900 border-gray-300 dark:border-slate-700 text-gray-700 dark:text-slate-200 hover:bg-gray-50 dark:hover:bg-slate-800"
                   }`}
                 >
@@ -333,14 +335,19 @@ const InventarisProduk = () => {
                 {data.map((p) => (
                   <tr key={p.id} className="hover:bg-gray-50/70 dark:hover:bg-slate-800/40">
                     <td className="px-5 py-3">
-                      <button
-                        type="button"
-                        onClick={() => setDetail(p)}
-                        className="text-left text-[14px] font-bold text-gray-900 dark:text-white hover:text-brand-600 hover:underline"
-                      >
-                        {p.nama}
-                      </button>
-                      <p className="text-[12px] text-gray-500 dark:text-slate-400">{p.kategori}</p>
+                      <div className="flex items-center gap-3">
+                        <IconTile {...ikonKategori(p.kategori)} size={38} />
+                        <div className="min-w-0">
+                          <button
+                            type="button"
+                            onClick={() => setDetail(p)}
+                            className="text-left text-[14px] font-bold text-gray-900 dark:text-white hover:text-brand-600 hover:underline"
+                          >
+                            {p.nama}
+                          </button>
+                          <p className="text-[12px] text-gray-500 dark:text-slate-400">{p.kategori}</p>
+                        </div>
+                      </div>
                     </td>
                     <td className="px-3 py-3 text-right tabular-nums">
                       <span className="text-[14px] font-extrabold text-gray-900 dark:text-white">{p.stok}</span>{" "}
@@ -386,7 +393,8 @@ const InventarisProduk = () => {
               {data.map((p) => (
                 <li key={p.id} className="px-4 py-3.5">
                   <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
+                    <IconTile {...ikonKategori(p.kategori)} size={42} />
+                    <div className="min-w-0 flex-1">
                       <button
                         type="button"
                         onClick={() => setDetail(p)}
@@ -398,7 +406,7 @@ const InventarisProduk = () => {
                     </div>
                     <StatusBadge status={statusStok(p)} />
                   </div>
-                  <div className="mt-2 flex items-end justify-between gap-3">
+                  <div className="mt-2 pl-[54px] flex items-end justify-between gap-3">
                     <div className="text-[13px] text-gray-600 dark:text-slate-300">
                       <p>
                         Stok{" "}

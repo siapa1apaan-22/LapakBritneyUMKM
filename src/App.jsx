@@ -17,6 +17,7 @@ const LaporanTransaksi = lazy(() => import("./pages/analisis/LaporanTransaksi"))
 const LaporanProdukStok = lazy(() => import("./pages/analisis/LaporanProdukStok"));
 const LaporanKeuangan = lazy(() => import("./pages/analisis/LaporanKeuangan"));
 const ProfilAdmin = lazy(() => import("./pages/pengaturan/ProfilAdmin"));
+const PengaturanStruk = lazy(() => import("./pages/pengaturan/PengaturanStruk"));
 
 const Memuat = () => (
   <div className="p-8 text-sm text-gray-500" role="status">
@@ -35,6 +36,7 @@ const halamanAdmin = [
   ["/laporan/produk-stok", LaporanProdukStok],
   ["/laporan/keuangan", LaporanKeuangan],
   ["/profil-admin", ProfilAdmin],
+  ["/pengaturan-struk", PengaturanStruk],
 ];
 
 function App() {

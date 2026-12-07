@@ -4,6 +4,7 @@
 // jadi halaman-halaman React tidak perlu tahu bahwa servernya sudah tidak ada.
 
 import { hashPassword, muatDb, nextId, resetDb, simpanDb } from "./db";
+import { rapikanStruk, validasiStruk } from "../utils/pengaturanStruk";
 
 export class HttpError extends Error {
   constructor(status, message) {
@@ -1073,6 +1074,20 @@ const gantiPassword = async (db, req) => {
   return { success: true, message: "Password admin berhasil diperbarui." };
 };
 
+// ---------- pengaturan struk & printer ----------
+
+const ambilPengaturanStruk = (db) => ({ success: true, data: rapikanStruk(db.pengaturan_struk) });
+
+const ubahPengaturanStruk = (db, req) => {
+  const body = req.body || {};
+  const kesalahan = validasiStruk(body);
+  const pertama = Object.values(kesalahan)[0];
+  if (pertama) gagal(400, pertama);
+  db.pengaturan_struk = rapikanStruk(body);
+  simpanDb();
+  return { success: true, message: "Pengaturan struk disimpan.", data: db.pengaturan_struk };
+};
+
 const resetDemo = async () => {
   await resetDb();
   return { success: true, message: "Data demo dikembalikan ke kondisi awal." };
@@ -1144,6 +1159,9 @@ const RUTE = [
   ["GET", "/profile/me", profil],
   ["PUT", "/profile/me", ubahProfil],
   ["PUT", "/profile/password", gantiPassword],
+
+  ["GET", "/pengaturan/struk", butuhLogin(ambilPengaturanStruk)],
+  ["PUT", "/pengaturan/struk", butuhLogin(ubahPengaturanStruk)],
 
   ["POST", "/demo/reset", resetDemo],
 ].map(([method, pola, handler]) => {

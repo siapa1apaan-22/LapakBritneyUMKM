@@ -3,6 +3,8 @@
 // hari ini, supaya dasbor selalu punya penjualan "hari ini" dan "minggu ini".
 // Angka acaknya memakai seed tetap, jadi hasilnya sama di setiap browser.
 
+import { STRUK_BAWAAN } from "../utils/pengaturanStruk";
+
 const KATEGORI = [
   { id: 1, nama: "Aksesoris HP" },
   { id: 2, nama: "Audio" },
@@ -403,6 +405,7 @@ export const buatDataContoh = async () => {
     transaksi,
     detail_transaksi,
     log_stok,
+    pengaturan_struk: { ...STRUK_BAWAAN },
     reset_token: null,
   };
 };
