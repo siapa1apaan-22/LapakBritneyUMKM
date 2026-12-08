@@ -173,8 +173,8 @@ Diuji dengan browser Chrome otomatis (Playwright) pada lebar layar 1366/1440 px 
 
 - **Website yang sudah di-deploy:** https://lapak-britney-axis.vercel.app
 - **Repository source code:** https://github.com/siapa1apaan-22/LapakBritneyUMKM
-- **Video demo (maksimal 3 menit):** _(menyusul)_
-- **Dokumen ringkasan PDF (3 sampai 5 halaman):** _(menyusul)_
+- **Video demo (2 menit 36 detik):** https://drive.google.com/file/d/18dj4RWkmQc3QcxjPSHYBSWnzmLxeWQ2M/view
+- **Dokumen ringkasan PDF (5 halaman):** dikirim melalui formulir pengumpulan resmi AXIS 2026
 
 ## 9. Akun Demonstrasi untuk Juri
 
