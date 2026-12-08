@@ -10,8 +10,7 @@
   <a href="#tampilan-aplikasi">Tampilan</a> •
   <a href="#4-teknologi-yang-digunakan">Teknologi</a> •
   <a href="#6-menjalankan-karya">Menjalankan</a> •
-  <a href="#7-pengujian-fungsional">Pengujian</a> •
-  <a href="#10-tim-pengembang">Tim</a>
+  <a href="#7-pengujian-fungsional">Pengujian</a>
 </p>
 
 <p align="center">
@@ -180,18 +179,7 @@ Diuji dengan browser Chrome otomatis (Playwright) pada lebar layar 1366/1440 px 
 
 Aplikasi memerlukan login admin. Username dan kata sandi akun demo dikirim melalui formulir pengumpulan resmi AXIS 2026, tidak ditulis di repository ini. Di kode, akun demo hanya disimpan dalam bentuk hash.
 
-## 10. Tim Pengembang
-
-Tim **Kopken jo**, Universitas Katolik De La Salle Manado.
-
-| Nama | Peran | GitHub |
-| --- | --- | --- |
-| _(nama anggota)_ | _(peran)_ | _(username GitHub)_ |
-| _(nama anggota)_ | _(peran)_ | _(username GitHub)_ |
-
-_(Diisi setelah seluruh anggota setuju namanya dipublikasikan.)_
-
-## 11. Lisensi dan Atribusi
+## 10. Lisensi dan Atribusi
 
 - Kode aplikasi, logo Lapak Britney, dan gambar pratinjau dasbor (`public/Beranda.png`) adalah karya tim.
 - Gambar di `docs/screenshots/` diambil dari aplikasi ini dengan data contoh fiktif.
